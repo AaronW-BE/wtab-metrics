@@ -1,0 +1,351 @@
+{
+  "updatedAt": "2026-12-21",
+  "baselineUsers": 495,
+  "version": "0.6.33",
+  "rating": {
+    "score": 5.0,
+    "count": 5
+  },
+  "rows": [
+    {
+      "date": "2026-09-14",
+      "publicUsers": 495,
+      "exactUsers": 495,
+      "delta": 0,
+      "rating": null,
+      "ratingCount": null,
+      "version": "",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-09-15",
+      "publicUsers": 512,
+      "exactUsers": 512,
+      "delta": 17,
+      "rating": null,
+      "ratingCount": null,
+      "version": "",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-09-16",
+      "publicUsers": 528,
+      "exactUsers": 528,
+      "delta": 16,
+      "rating": null,
+      "ratingCount": null,
+      "version": "0.6.15",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-09-17",
+      "publicUsers": 544,
+      "exactUsers": 544,
+      "delta": 16,
+      "rating": null,
+      "ratingCount": null,
+      "version": "",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-09-18",
+      "publicUsers": 559,
+      "exactUsers": 559,
+      "delta": 15,
+      "rating": 5,
+      "ratingCount": 2,
+      "version": "0.6.15",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-09-21",
+      "publicUsers": 599,
+      "exactUsers": 599,
+      "delta": 40,
+      "rating": 5,
+      "ratingCount": 2,
+      "version": "0.6.17",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-09-22",
+      "publicUsers": 609,
+      "exactUsers": 609,
+      "delta": 10,
+      "rating": 5,
+      "ratingCount": 3,
+      "version": "0.6.17",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-09-25",
+      "publicUsers": 623,
+      "exactUsers": 623,
+      "delta": 14,
+      "rating": 5,
+      "ratingCount": 3,
+      "version": "0.6.18",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-09-27",
+      "publicUsers": 610,
+      "exactUsers": 610,
+      "delta": -13,
+      "rating": 5,
+      "ratingCount": 3,
+      "version": "0.6.18",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-09-28",
+      "publicUsers": 617,
+      "exactUsers": 617,
+      "delta": 7,
+      "rating": 5,
+      "ratingCount": 3,
+      "version": "0.6.18",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-10-15",
+      "publicUsers": 793,
+      "exactUsers": 793,
+      "delta": 176,
+      "rating": 5,
+      "ratingCount": 4,
+      "version": "0.6.20",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-10-24",
+      "publicUsers": 854,
+      "exactUsers": 854,
+      "delta": 61,
+      "rating": 5,
+      "ratingCount": 5,
+      "version": "0.6.20",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-10-30",
+      "publicUsers": 884,
+      "exactUsers": 884,
+      "delta": 30,
+      "rating": 5,
+      "ratingCount": 5,
+      "version": "0.6.20",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-10-31",
+      "publicUsers": 880,
+      "exactUsers": 880,
+      "delta": -4,
+      "rating": 5,
+      "ratingCount": 5,
+      "version": "0.6.20",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-11-08",
+      "publicUsers": 929,
+      "exactUsers": 929,
+      "delta": 49,
+      "rating": 5,
+      "ratingCount": 5,
+      "version": "0.6.21",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-11-14",
+      "publicUsers": 927,
+      "exactUsers": 927,
+      "delta": -2,
+      "rating": 5,
+      "ratingCount": 5,
+      "version": "0.6.21",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-11-21",
+      "publicUsers": 953,
+      "exactUsers": 953,
+      "delta": 26,
+      "rating": 5,
+      "ratingCount": 5,
+      "version": "0.6.21",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-11-22",
+      "publicUsers": 989,
+      "exactUsers": 989,
+      "delta": 36,
+      "rating": 5,
+      "ratingCount": 5,
+      "version": "0.6.21",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-11-23",
+      "publicUsers": 1000,
+      "exactUsers": 1000,
+      "delta": 11,
+      "rating": 5,
+      "ratingCount": 5,
+      "version": "0.6.21",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-11-28",
+      "publicUsers": 994,
+      "exactUsers": 994,
+      "delta": -6,
+      "rating": 5,
+      "ratingCount": 5,
+      "version": "0.6.21",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-11-29",
+      "publicUsers": 990,
+      "exactUsers": 990,
+      "delta": -4,
+      "rating": 5,
+      "ratingCount": 5,
+      "version": "0.6.21",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-12-01",
+      "publicUsers": 980,
+      "exactUsers": 980,
+      "delta": -10,
+      "rating": 5,
+      "ratingCount": 5,
+      "version": "0.6.22",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-12-02",
+      "publicUsers": 991,
+      "exactUsers": 991,
+      "delta": 11,
+      "rating": 5,
+      "ratingCount": 5,
+      "version": "0.6.23",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-12-03",
+      "publicUsers": 1000,
+      "exactUsers": 1000,
+      "delta": 9,
+      "rating": 5,
+      "ratingCount": 5,
+      "version": "0.6.24",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-12-06",
+      "publicUsers": 1000,
+      "exactUsers": null,
+      "delta": 0,
+      "rating": 5,
+      "ratingCount": 5,
+      "version": "0.6.25",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-12-10",
+      "publicUsers": 1000,
+      "exactUsers": null,
+      "delta": 0,
+      "rating": 5,
+      "ratingCount": 6,
+      "version": "0.6.26",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-12-11",
+      "publicUsers": 1000,
+      "exactUsers": null,
+      "delta": 0,
+      "rating": 5,
+      "ratingCount": 6,
+      "version": "0.6.27",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-12-12",
+      "publicUsers": 1000,
+      "exactUsers": null,
+      "delta": 0,
+      "rating": 5,
+      "ratingCount": 6,
+      "version": "0.6.28",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-12-13",
+      "publicUsers": 1000,
+      "exactUsers": null,
+      "delta": 0,
+      "rating": 5,
+      "ratingCount": 5,
+      "version": "0.6.30",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-12-15",
+      "publicUsers": 1000,
+      "exactUsers": null,
+      "delta": 0,
+      "rating": 5,
+      "ratingCount": 5,
+      "version": "0.6.33",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-12-18",
+      "publicUsers": 1000,
+      "exactUsers": null,
+      "delta": 0,
+      "rating": 5,
+      "ratingCount": 5,
+      "version": "0.6.33",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-12-19",
+      "publicUsers": 1000,
+      "exactUsers": null,
+      "delta": 0,
+      "rating": 5,
+      "ratingCount": 5,
+      "version": "0.6.33",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-12-20",
+      "publicUsers": 1000,
+      "exactUsers": null,
+      "delta": 0,
+      "rating": 5,
+      "ratingCount": 5,
+      "version": "0.6.33",
+      "source": "store_public"
+    },
+    {
+      "date": "2026-12-21",
+      "publicUsers": 1000,
+      "exactUsers": 1119,
+      "delta": 119,
+      "rating": 5,
+      "ratingCount": 5,
+      "version": "0.6.33",
+      "source": "dashboard_manual"
+    }
+  ]
+}

@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WTab 扩展运营数据看板</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --green: #059669;
+      --red: #dc2626;
+      --amber: #d97706;
+      --slate: #94a3b8;
+    }
+    [data-theme="dark"] {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #262b36;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.16);
+      --green: #34d399;
+      --red: #f87171;
+      --amber: #fbbf24;
+      --slate: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .title-group h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .title-group p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .pos { color: var(--green); font-weight: 600; }
+    .neg { color: var(--red); font-weight: 600; }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 900px) {
+      .charts-grid.two-col { grid-template-columns: 1.45fr 1fr; }
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0;
+    }
+    .legend {
+      display: flex;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      height: 260px;
+    }
+    svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--text);
+      color: var(--surface);
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translate(-50%, -115%);
+      transition: opacity 0.1s;
+      z-index: 10;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .badge.exact {
+      border-color: rgba(5, 150, 105, 0.35);
+      color: var(--green);
+      background: rgba(5, 150, 105, 0.08);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      text-align: right;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th:first-child, td:first-child,
+    th:last-child, td:last-child { text-align: left; }
+    th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .table-scroll {
+      max-height: 320px;
+      overflow-y: auto;
+    }
+    .note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>WTab 扩展运营数据看板</h1>
+        <p id="subtitle">Chrome Web Store · iiaeekafioihefkcpadipdlkbogcacll · 加载中...</p>
+      </div>
+      <div class="controls">
+        <button class="btn" data-range="14">14天</button>
+        <button class="btn active" data-range="30">30天</button>
+        <button class="btn" data-range="60">60天</button>
+        <button class="btn" data-range="all">全部</button>
+        <button class="btn" id="themeToggle">深色</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">最新精确用户数</div>
+        <div class="kpi-value" id="kpiExactUsers">—</div>
+        <div class="kpi-sub" id="kpiExactSub">—</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">累计增长（较 09-14 基准）</div>
+        <div class="kpi-value" id="kpiGrowth">—</div>
+        <div class="kpi-sub" id="kpiGrowthSub">—</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">商店评分</div>
+        <div class="kpi-value" id="kpiRating">—</div>
+        <div class="kpi-sub" id="kpiRatingSub">—</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">当前版本 &amp; 公开档位</div>
+        <div class="kpi-value" id="kpiVersion">—</div>
+        <div class="kpi-sub" id="kpiPublicSub">—</div>
+      </div>
+    </section>
+
+    <section class="charts-grid two-col">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">用户规模趋势（精确值 vs 商店公开档位）</h2>
+          <div class="legend">
+            <span><i class="dot" style="background:var(--accent)"></i>精确用户</span>
+            <span><i class="dot" style="background:var(--slate)"></i>公开档位</span>
+          </div>
+        </div>
+        <div class="chart-wrap" id="lineWrap">
+          <svg id="lineChart"></svg>
+          <div class="tooltip" id="lineTip"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">每日净增 / 净安装变化</h2>
+        </div>
+        <div class="chart-wrap" id="barWrap">
+          <svg id="barChart"></svg>
+          <div class="tooltip" id="barTip"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">近期数据明细</h2>
+        <span class="badge" id="sourceBadge">数据源：内置快照</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>精确用户 / 活跃</th>
+              <th>公开档位</th>
+              <th>日变化</th>
+              <th>安装 / 卸载</th>
+              <th>评分(人数)</th>
+              <th>版本</th>
+              <th>来源</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <p class="note">
+        说明：Chrome 应用商店公开页在突破 1,000 用户后按整千档位显示（因此 12 月 3 日起公开值停留在 1,000）；部署至 GitHub Pages 并配置 GitHub Actions 后，本页面会自动读取同目录下的 <code>./data/metrics.json</code>，实时展示 Chrome Web Store API v2 返回的精确用户、安装与卸载数据。
+      </p>
+    </section>
+  </div>
+
+  <script>
+    // 内置历史快照（2026-09-14 ~ 2026-12-21），在未部署 data/metrics.json 时可直接离线浏览
+    const FALLBACK_DATA = {
+      updatedAt: "2026-12-21",
+      rating: { score: 5.0, count: 5 },
+      version: "0.6.33",
+      baselineUsers: 495,
+      rows: [
+        { date: "2026-09-14", publicUsers: 495, exactUsers: 495, delta: 0, rating: null, ratingCount: null, version: "", source: "store_public" },
+        { date: "2026-09-15", publicUsers: 512, exactUsers: 512, delta: 17, rating: null, ratingCount: null, version: "", source: "store_public" },
+        { date: "2026-09-16", publicUsers: 528, exactUsers: 528, delta: 16, rating: null, ratingCount: null, version: "0.6.15", source: "store_public" },
+        { date: "2026-09-17", publicUsers: 544, exactUsers: 544, delta: 16, rating: null, ratingCount: null, version: "", source: "store_public" },
+        { date: "2026-09-18", publicUsers: 559, exactUsers: 559, delta: 15, rating: 5, ratingCount: 2, version: "0.6.15", source: "store_public" },
+        { date: "2026-09-21", publicUsers: 599, exactUsers: 599, delta: 40, rating: 5, ratingCount: 2, version: "0.6.17", source: "store_public" },
+        { date: "2026-09-22", publicUsers: 609, exactUsers: 609, delta: 10, rating: 5, ratingCount: 3, version: "0.6.17", source: "store_public" },
+        { date: "2026-09-25", publicUsers: 623, exactUsers: 623, delta: 14, rating: 5, ratingCount: 3, version: "0.6.18", source: "store_public" },
+        { date: "2026-09-27", publicUsers: 610, exactUsers: 610, delta: -13, rating: 5, ratingCount: 3, version: "0.6.18", source: "store_public" },
+        { date: "2026-09-28", publicUsers: 617, exactUsers: 617, delta: 7, rating: 5, ratingCount: 3, version: "0.6.18", source: "store_public" },
+        { date: "2026-10-15", publicUsers: 793, exactUsers: 793, delta: 176, rating: 5, ratingCount: 4, version: "0.6.20", source: "store_public" },
+        { date: "2026-10-24", publicUsers: 854, exactUsers: 854, delta: 61, rating: 5, ratingCount: 5, version: "0.6.20", source: "store_public" },
+        { date: "2026-10-30", publicUsers: 884, exactUsers: 884, delta: 30, rating: 5, ratingCount: 5, version: "0.6.20", source: "store_public" },
+        { date: "2026-10-31", publicUsers: 880, exactUsers: 880, delta: -4, rating: 5, ratingCount: 5, version: "0.6.20", source: "store_public" },
+        { date: "2026-11-08", publicUsers: 929, exactUsers: 929, delta: 49, rating: 5, ratingCount: 5, version: "0.6.21", source: "store_public" },
+        { date: "2026-11-14", publicUsers: 927, exactUsers: 927, delta: -2, rating: 5, ratingCount: 5, version: "0.6.21", source: "store_public" },
+        { date: "2026-11-21", publicUsers: 953, exactUsers: 953, delta: 26, rating: 5, ratingCount: 5, version: "0.6.21", source: "store_public" },
+        { date: "2026-11-22", publicUsers: 989, exactUsers: 989, delta: 36, rating: 5, ratingCount: 5, version: "0.6.21", source: "store_public" },
+        { date: "2026-11-23", publicUsers: 1000, exactUsers: 1000, delta: 11, rating: 5, ratingCount: 5, version: "0.6.21", source: "store_public" },
+        { date: "2026-11-28", publicUsers: 994, exactUsers: 994, delta: -6, rating: 5, ratingCount: 5, version: "0.6.21", source: "store_public" },
+        { date: "2026-11-29", publicUsers: 990, exactUsers: 990, delta: -4, rating: 5, ratingCount: 5, version: "0.6.21", source: "store_public" },
+        { date: "2026-12-01", publicUsers: 980, exactUsers: 980, delta: -10, rating: 5, ratingCount: 5, version: "0.6.22", source: "store_public" },
+        { date: "2026-12-02", publicUsers: 991, exactUsers: 991, delta: 11, rating: 5, ratingCount: 5, version: "0.6.23", source: "store_public" },
+        { date: "2026-12-03", publicUsers: 1000, exactUsers: 1000, delta: 9, rating: 5, ratingCount: 5, version: "0.6.24", source: "store_public" },
+        { date: "2026-12-06", publicUsers: 1000, exactUsers: null, delta: 0, rating: 5, ratingCount: 5, version: "0.6.25", source: "store_public" },
+        { date: "2026-12-10", publicUsers: 1000, exactUsers: null, delta: 0, rating: 5, ratingCount: 6, version: "0.6.26", source: "store_public" },
+        { date: "2026-12-11", publicUsers: 1000, exactUsers: null, delta: 0, rating: 5, ratingCount: 6, version: "0.6.27", source: "store_public" },
+        { date: "2026-12-12", publicUsers: 1000, exactUsers: null, delta: 0, rating: 5, ratingCount: 6, version: "0.6.28", source: "store_public" },
+        { date: "2026-12-13", publicUsers: 1000, exactUsers: null, delta: 0, rating: 5, ratingCount: 5, version: "0.6.30", source: "store_public" },
+        { date: "2026-12-15", publicUsers: 1000, exactUsers: null, delta: 0, rating: 5, ratingCount: 5, version: "0.6.33", source: "store_public" },
+        { date: "2026-12-18", publicUsers: 1000, exactUsers: null, delta: 0, rating: 5, ratingCount: 5, version: "0.6.33", source: "store_public" },
+        { date: "2026-12-19", publicUsers: 1000, exactUsers: null, delta: 0, rating: 5, ratingCount: 5, version: "0.6.33", source: "store_public" },
+        { date: "2026-12-20", publicUsers: 1000, exactUsers: null, delta: 0, rating: 5, ratingCount: 5, version: "0.6.33", source: "store_public" },
+        { date: "2026-12-21", publicUsers: 1000, exactUsers: 1119, delta: 119, rating: 5, ratingCount: 5, version: "0.6.33", source: "dashboard_manual" }
+      ]
+    };
+
+    let state = { data: FALLBACK_DATA, range: "30", live: false };
+
+    function fmtNum(n) {
+      return n == null || Number.isNaN(n) ? "—" : Number(n).toLocaleString("en-US");
+    }
+
+    function sourceLabel(src) {
+      if (src === "api_v2") return '<span class="badge exact">API v2 精确</span>';
+      if (src === "dashboard_manual") return '<span class="badge exact">后台校验</span>';
+      return '<span class="badge">商店公开</span>';
+    }
+
+    function sliceRows(rows, range) {
+      if (range === "all") return rows;
+      const days = Number(range);
+      const latest = rows[rows.length - 1];
+      if (!latest) return rows;
+      const cutoff = new Date(latest.date + "T00:00:00Z").getTime() - days * 86400000;
+      return rows.filter((r) => new Date(r.date + "T00:00:00Z").getTime() >= cutoff);
+    }
+
+    function renderKPIs(data) {
+      const rows = data.rows;
+      const latest = rows[rows.length - 1];
+      const latestExact = [...rows].reverse().find((r) => r.exactUsers != null) || latest;
+      const base = data.baselineUsers || 495;
+      const currentUsers = latestExact.exactUsers ?? latestExact.publicUsers ?? 0;
+      const diff = currentUsers - base;
+      const pct = ((diff / base) * 100).toFixed(2);
+
+      document.getElementById("subtitle").textContent =
+        `Chrome Web Store · iiaeekafioihefkcpadipdlkbogcacll · 更新至 ${data.updatedAt}`;
+      document.getElementById("kpiExactUsers").textContent = fmtNum(currentUsers);
+      document.getElementById("kpiExactSub").textContent =
+        latestExact.source === "api_v2"
+          ? `API v2 日活 · 7日活跃 ${fmtNum(latestExact.users7d)}`
+          : `记录日期 ${latestExact.date}（较公开档位多 +${fmtNum(currentUsers - (latest.publicUsers || 1000))}）`;
+      document.getElementById("kpiGrowth").textContent = `+${pct}%`;
+      document.getElementById("kpiGrowthSub").textContent = `净增 +${fmtNum(diff)} 人（基准 ${fmtNum(base)}）`;
+      document.getElementById("kpiRating").textContent =
+        `${(data.rating?.score ?? latest.rating ?? 5).toFixed(1)}`;
+      document.getElementById("kpiRatingSub").textContent =
+        `共 ${fmtNum(data.rating?.count ?? latest.ratingCount ?? 5)} 个评分`;
+      document.getElementById("kpiVersion").textContent = `v${data.version || latest.version || "—"}`;
+      document.getElementById("kpiPublicSub").textContent =
+        `商店公开档位：${fmtNum(latest.publicUsers ?? 1000)} 用户`;
+      document.getElementById("sourceBadge").textContent =
+        state.live ? "数据源：./data/metrics.json (API v2)" : "数据源：内置快照（含 12-21 后台值）";
+    }
+
+    function renderLineChart(rows) {
+      const svg = document.getElementById("lineChart");
+      const wrap = document.getElementById("lineWrap");
+      const tip = document.getElementById("lineTip");
+      const w = Math.max(wrap.clientWidth, 300);
+      const h = 260;
+      const pad = { top: 16, right: 16, bottom: 28, left: 46 };
+      const iw = w - pad.left - pad.right;
+      const ih = h - pad.top - pad.bottom;
+
+      const vals = rows.flatMap((r) => [r.exactUsers, r.publicUsers]).filter((v) => v != null);
+      const minV = Math.floor((Math.min(...vals) - 20) / 50) * 50;
+      const maxV = Math.ceil((Math.max(...vals) + 20) / 50) * 50;
+      const x = (i) => pad.left + (rows.length > 1 ? (i / (rows.length - 1)) * iw : iw / 2);
+      const y = (v) => pad.top + ih - ((v - minV) / Math.max(maxV - minV, 1)) * ih;
+
+      let grid = "";
+      for (let t = 0; t <= 4; t++) {
+        const val = minV + ((maxV - minV) * t) / 4;
+        const yy = y(val);
+        grid += `<line x1="${pad.left}" y1="${yy}" x2="${w - pad.right}" y2="${yy}" stroke="var(--border)" stroke-dasharray="3,3" />`;
+        grid += `<text x="${pad.left - 8}" y="${yy + 4}" text-anchor="end" fill="var(--muted)" font-size="11">${Math.round(val)}</text>`;
+      }
+
+      const xStep = Math.max(1, Math.ceil(rows.length / 6));
+      let xLabels = "";
+      rows.forEach((r, i) => {
+        if (i % xStep === 0 || i === rows.length - 1) {
+          xLabels += `<text x="${x(i)}" y="${h - 6}" text-anchor="middle" fill="var(--muted)" font-size="11">${r.date.slice(5)}</text>`;
+        }
+      });
+
+      const pubPts = rows.map((r, i) => r.publicUsers != null ? `${x(i)},${y(r.publicUsers)}` : null).filter(Boolean);
+      const exPts = rows.map((r, i) => r.exactUsers != null ? { i, x: x(i), y: y(r.exactUsers), v: r.exactUsers, d: r.date } : null).filter(Boolean);
+      const exLine = exPts.map((p) => `${p.x},${p.y}`).join(" ");
+
+      let dots = exPts.map((p) =>
+        `<circle cx="${p.x}" cy="${p.y}" r="3.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5" data-idx="${p.i}" style="cursor:pointer" />`
+      ).join("");
+
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      svg.innerHTML = `
+        ${grid}
+        ${xLabels}
+        <polyline fill="none" stroke="var(--slate)" stroke-width="1.75" stroke-dasharray="4,3" points="${pubPts.join(" ")}" />
+        <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${exLine}" />
+        ${dots}
+      `;
+
+      svg.querySelectorAll("circle").forEach((c) => {
+        c.addEventListener("mouseenter", () => {
+          const r = rows[Number(c.dataset.idx)];
+          tip.textContent = `${r.date} · 精确 ${fmtNum(r.exactUsers)} / 公开 ${fmtNum(r.publicUsers)}`;
+          tip.style.left = `${c.getAttribute("cx")}px`;
+          tip.style.top = `${c.getAttribute("cy")}px`;
+          tip.style.opacity = "1";
+        });
+        c.addEventListener("mouseleave", () => { tip.style.opacity = "0"; });
+      });
+    }
+
+    function renderBarChart(rows) {
+      const svg = document.getElementById("barChart");
+      const wrap = document.getElementById("barWrap");
+      const tip = document.getElementById("barTip");
+      const w = Math.max(wrap.clientWidth, 260);
+      const h = 260;
+      const pad = { top: 16, right: 12, bottom: 28, left: 40 };
+      const iw = w - pad.left - pad.right;
+      const ih = h - pad.top - pad.bottom;
+
+      const vals = rows.map((r) => r.netInstalls != null ? r.netInstalls : (r.delta ?? 0));
+      const maxAbs = Math.max(10, ...vals.map((v) => Math.abs(v)));
+      const y = (v) => pad.top + ih / 2 - (v / maxAbs) * (ih / 2);
+      const zeroY = y(0);
+      const bw = Math.max(3, Math.min(18, iw / Math.max(rows.length, 1) - 3));
+
+      let bars = "";
+      rows.forEach((r, i) => {
+        const v = vals[i];
+        const cx = pad.left + (i + 0.5) * (iw / Math.max(rows.length, 1));
+        const top = v >= 0 ? y(v) : zeroY;
+        const bh = Math.max(v === 0 ? 1 : 2, Math.abs(y(v) - zeroY));
+        const color = v > 0 ? "var(--green)" : v < 0 ? "var(--red)" : "var(--border)";
+        bars += `<rect x="${cx - bw / 2}" y="${top}" width="${bw}" height="${bh}" rx="2" fill="${color}" data-idx="${i}" data-val="${v}" style="cursor:pointer" />`;
+      });
+
+      const xStep = Math.max(1, Math.ceil(rows.length / 5));
+      let xLabels = "";
+      rows.forEach((r, i) => {
+        if (i % xStep === 0 || i === rows.length - 1) {
+          const cx = pad.left + (i + 0.5) * (iw / Math.max(rows.length, 1));
+          xLabels += `<text x="${cx}" y="${h - 6}" text-anchor="middle" fill="var(--muted)" font-size="11">${r.date.slice(5)}</text>`;
+        }
+      });
+
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      svg.innerHTML = `
+        <line x1="${pad.left}" y1="${zeroY}" x2="${w - pad.right}" y2="${zeroY}" stroke="var(--border)" />
+        <text x="${pad.left - 6}" y="${pad.top + 8}" text-anchor="end" fill="var(--muted)" font-size="11">+${maxAbs}</text>
+        <text x="${pad.left - 6}" y="${zeroY + 4}" text-anchor="end" fill="var(--muted)" font-size="11">0</text>
+        <text x="${pad.left - 6}" y="${h - pad.bottom}" text-anchor="end" fill="var(--muted)" font-size="11">-${maxAbs}</text>
+        ${xLabels}
+        ${bars}
+      `;
+
+      svg.querySelectorAll("rect").forEach((rect) => {
+        rect.addEventListener("mouseenter", () => {
+          const r = rows[Number(rect.dataset.idx)];
+          const v = Number(rect.dataset.val);
+          const sign = v > 0 ? "+" : "";
+          tip.textContent = `${r.date} · ${sign}${v}`;
+          tip.style.left = `${Number(rect.getAttribute("x")) + bw / 2}px`;
+          tip.style.top = `${rect.getAttribute("y")}px`;
+          tip.style.opacity = "1";
+        });
+        rect.addEventListener("mouseleave", () => { tip.style.opacity = "0"; });
+      });
+    }
+
+    function renderTable(rows) {
+      const tbody = document.getElementById("tableBody");
+      const sorted = [...rows].reverse().slice(0, 30);
+      tbody.innerHTML = sorted.map((r) => {
+        const d = r.netInstalls != null ? r.netInstalls : (r.delta ?? 0);
+        const cls = d > 0 ? "pos" : d < 0 ? "neg" : "";
+        const dStr = d > 0 ? `+${d}` : String(d);
+        const iu = r.installs != null ? `${r.installs} / ${r.uninstalls ?? 0}` : "—";
+        const rt = r.rating != null ? `${Number(r.rating).toFixed(1)} (${r.ratingCount ?? "—"})` : "—";
+        return `
+          <tr>
+            <td>${r.date}</td>
+            <td>${fmtNum(r.exactUsers)}</td>
+            <td>${fmtNum(r.publicUsers)}</td>
+            <td class="${cls}">${dStr}</td>
+            <td>${iu}</td>
+            <td>${rt}</td>
+            <td>${r.version ? "v" + r.version : "—"}</td>
+            <td>${sourceLabel(r.source)}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      const sliced = sliceRows(state.data.rows, state.range);
+      renderKPIs(state.data);
+      renderLineChart(sliced);
+      renderBarChart(sliced);
+      renderTable(sliced);
+    }
+
+    document.querySelectorAll("[data-range]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-range]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.range = btn.dataset.range;
+        renderAll();
+      });
+    });
+
+    document.getElementById("themeToggle").addEventListener("click", (e) => {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+      e.target.textContent = dark ? "深色" : "浅色";
+    });
+
+    window.addEventListener("resize", () => renderAll());
+
+    // 若部署在 GitHub Pages 上，自动尝试读取 ./data/metrics.json
+    fetch("./data/metrics.json", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (json && Array.isArray(json.rows) && json.rows.length > 0) {
+          state.data = json;
+          state.live = true;
+        }
+        renderAll();
+      })
+      .catch(() => renderAll());
+  </script>
+</body>
+</html>

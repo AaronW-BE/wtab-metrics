@@ -1,0 +1,43 @@
+name: Sync WTab CWS Metrics
+
+on:
+  schedule:
+    # 每天 01:00 UTC（东京时间 10:00）自动执行
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch Chrome Web Store API v2 metrics
+        env:
+          CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
+          CWS_ITEM_ID: ${{ secrets.CWS_ITEM_ID || 'iiaeekafioihefkcpadipdlkbogcacll' }}
+          CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+        run: node scripts/fetch-wtab-metrics.mjs
+
+      - name: Commit & push updated metrics
+        run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/metrics.json data/metrics.csv
+            git commit -m "chore(metrics): update WTab stats $(date -u +%F)"
+            git push
+          else
+            echo "No changes to commit."
+          fi
