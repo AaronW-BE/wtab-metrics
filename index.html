@@ -12,7 +12,7 @@
       --muted: #6b7280;
       --border: #e5e7eb;
       --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.12);
+      --purple: #7c3aed;
       --green: #059669;
       --red: #dc2626;
       --amber: #d97706;
@@ -25,7 +25,7 @@
       --muted: #9ca3af;
       --border: #262b36;
       --accent: #60a5fa;
-      --accent-soft: rgba(96, 165, 250, 0.16);
+      --purple: #a78bfa;
       --green: #34d399;
       --red: #f87171;
       --amber: #fbbf24;
@@ -40,7 +40,7 @@
       line-height: 1.5;
     }
     .container {
-      max-width: 1120px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 28px 20px 48px;
     }
@@ -50,7 +50,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
     .title-group h1 {
       margin: 0;
@@ -65,6 +65,7 @@
     }
     .controls {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
@@ -86,15 +87,15 @@
     }
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
       margin-bottom: 18px;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 18px 20px;
+      padding: 16px 18px;
     }
     .kpi-label {
       font-size: 12px;
@@ -102,7 +103,7 @@
       margin-bottom: 6px;
     }
     .kpi-value {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
       letter-spacing: -0.03em;
       font-variant-numeric: tabular-nums;
@@ -120,11 +121,12 @@
       gap: 16px;
       margin-bottom: 18px;
     }
-    @media (min-width: 900px) {
-      .charts-grid.two-col { grid-template-columns: 1.45fr 1fr; }
+    @media (min-width: 960px) {
+      .charts-grid.two-col { grid-template-columns: 1.4fr 1fr; }
     }
     .card-header {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
@@ -137,6 +139,7 @@
     }
     .legend {
       display: flex;
+      flex-wrap: wrap;
       gap: 12px;
       font-size: 12px;
       color: var(--muted);
@@ -152,7 +155,7 @@
     .chart-wrap {
       position: relative;
       width: 100%;
-      height: 260px;
+      height: 250px;
     }
     svg { width: 100%; height: 100%; display: block; overflow: visible; }
     .tooltip {
@@ -165,10 +168,49 @@
       border-radius: 6px;
       white-space: nowrap;
       opacity: 0;
-      transform: translate(-50%, -115%);
-      transition: opacity 0.1s;
+      transform: translate(-50%, -120%);
+      transition: opacity 0.12s;
       z-index: 10;
     }
+    .table-scroll {
+      max-height: 460px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      min-width: 920px;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 10px;
+      text-align: right;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      z-index: 2;
+    }
+    thead th:first-child,
+    tbody td:first-child,
+    thead th:last-child,
+    tbody td:last-child {
+      text-align: left;
+    }
+    tbody td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(37, 99, 235, 0.04); }
     .badge {
       display: inline-block;
       font-size: 11px;
@@ -180,37 +222,28 @@
     .badge.exact {
       border-color: rgba(5, 150, 105, 0.35);
       color: var(--green);
-      background: rgba(5, 150, 105, 0.08);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      font-variant-numeric: tabular-nums;
-    }
-    th, td {
-      text-align: right;
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
-    }
-    th:first-child, td:first-child,
-    th:last-child, td:last-child { text-align: left; }
-    th {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    .table-scroll {
-      max-height: 320px;
-      overflow-y: auto;
+      background: rgba(5, 150, 105, 0.06);
     }
     .note {
       font-size: 12px;
       color: var(--muted);
-      margin-top: 12px;
+      margin: 12px 0 0;
     }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
   </style>
 </head>
 <body>
@@ -231,34 +264,39 @@
 
     <section class="kpi-grid">
       <div class="card">
-        <div class="kpi-label">最新精确用户数</div>
-        <div class="kpi-value" id="kpiExactUsers">—</div>
-        <div class="kpi-sub" id="kpiExactSub">—</div>
+        <div class="kpi-label">7日活跃用户 (users-7d)</div>
+        <div class="kpi-value" id="kpiUsers7d">—</div>
+        <div class="kpi-sub" id="kpiUsers7dSub">—</div>
       </div>
       <div class="card">
-        <div class="kpi-label">累计增长（较 09-14 基准）</div>
-        <div class="kpi-value" id="kpiGrowth">—</div>
-        <div class="kpi-sub" id="kpiGrowthSub">—</div>
+        <div class="kpi-label">日活跃用户 (users / DAU)</div>
+        <div class="kpi-value" id="kpiDau">—</div>
+        <div class="kpi-sub" id="kpiDauSub">—</div>
       </div>
       <div class="card">
-        <div class="kpi-label">商店评分</div>
+        <div class="kpi-label">最新净安装 (安装 / 卸载)</div>
+        <div class="kpi-value" id="kpiNet">—</div>
+        <div class="kpi-sub" id="kpiNetSub">—</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">商店曝光 (impressions)</div>
+        <div class="kpi-value" id="kpiImpr">—</div>
+        <div class="kpi-sub" id="kpiImprSub">—</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">评分与版本</div>
         <div class="kpi-value" id="kpiRating">—</div>
         <div class="kpi-sub" id="kpiRatingSub">—</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">当前版本 &amp; 公开档位</div>
-        <div class="kpi-value" id="kpiVersion">—</div>
-        <div class="kpi-sub" id="kpiPublicSub">—</div>
       </div>
     </section>
 
     <section class="charts-grid two-col">
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">用户规模趋势（精确值 vs 商店公开档位）</h2>
+          <h2 class="card-title">活跃用户趋势（7日活跃 vs DAU）</h2>
           <div class="legend">
-            <span><i class="dot" style="background:var(--accent)"></i>精确用户</span>
-            <span><i class="dot" style="background:var(--slate)"></i>公开档位</span>
+            <span><i class="dot" style="background:var(--purple)"></i>7日活跃</span>
+            <span><i class="dot" style="background:var(--accent)"></i>DAU</span>
           </div>
         </div>
         <div class="chart-wrap" id="lineWrap">
@@ -269,7 +307,7 @@
 
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">每日净增 / 净安装变化</h2>
+          <h2 class="card-title">每日净安装变化 (installs - uninstalls)</h2>
         </div>
         <div class="chart-wrap" id="barWrap">
           <svg id="barChart"></svg>
@@ -280,81 +318,50 @@
 
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title">近期数据明细</h2>
-        <span class="badge" id="sourceBadge">数据源：内置快照</span>
+        <h2 class="card-title" id="tableTitle">全部指标明细</h2>
+        <div class="header-actions">
+          <label class="checkbox-label">
+            <input type="checkbox" id="showPublicCol" />
+            显示公开档位(1,000)
+          </label>
+          <span class="badge" id="sourceBadge">数据源：内置快照</span>
+        </div>
       </div>
       <div class="table-scroll">
         <table>
           <thead>
-            <tr>
-              <th>日期</th>
-              <th>精确用户 / 活跃</th>
-              <th>公开档位</th>
-              <th>日变化</th>
-              <th>安装 / 卸载</th>
-              <th>评分(人数)</th>
-              <th>版本</th>
-              <th>来源</th>
-            </tr>
+            <tr id="tableHead"></tr>
           </thead>
           <tbody id="tableBody"></tbody>
         </table>
       </div>
       <p class="note">
-        说明：Chrome 应用商店公开页在突破 1,000 用户后按整千档位显示（因此 12 月 3 日起公开值停留在 1,000）；部署至 GitHub Pages 并配置 GitHub Actions 后，本页面会自动读取同目录下的 <code>./data/metrics.json</code>，实时展示 Chrome Web Store API v2 返回的精确用户、安装与卸载数据。
+        口径说明：<code>users</code> 为 Chrome Web Store API v2 的单日活跃用户数（DAU），<code>users-7d</code> 为 7 日活跃用户数（更接近开发者后台总用户口径）；<code>impressions</code> 与 <code>pageViews</code> 分别对应商店曝光与详情页浏览。API v2 统计数据通常存在 1–2 天延迟。
       </p>
     </section>
   </div>
 
   <script>
-    // 内置历史快照（2026-09-14 ~ 2026-12-21），在未部署 data/metrics.json 时可直接离线浏览
+    // 内置历史快照（离线兜底）
     const FALLBACK_DATA = {
       updatedAt: "2026-12-21",
       rating: { score: 5.0, count: 5 },
       version: "0.6.33",
       baselineUsers: 495,
       rows: [
-        { date: "2026-09-14", publicUsers: 495, exactUsers: 495, delta: 0, rating: null, ratingCount: null, version: "", source: "store_public" },
-        { date: "2026-09-15", publicUsers: 512, exactUsers: 512, delta: 17, rating: null, ratingCount: null, version: "", source: "store_public" },
-        { date: "2026-09-16", publicUsers: 528, exactUsers: 528, delta: 16, rating: null, ratingCount: null, version: "0.6.15", source: "store_public" },
-        { date: "2026-09-17", publicUsers: 544, exactUsers: 544, delta: 16, rating: null, ratingCount: null, version: "", source: "store_public" },
-        { date: "2026-09-18", publicUsers: 559, exactUsers: 559, delta: 15, rating: 5, ratingCount: 2, version: "0.6.15", source: "store_public" },
-        { date: "2026-09-21", publicUsers: 599, exactUsers: 599, delta: 40, rating: 5, ratingCount: 2, version: "0.6.17", source: "store_public" },
-        { date: "2026-09-22", publicUsers: 609, exactUsers: 609, delta: 10, rating: 5, ratingCount: 3, version: "0.6.17", source: "store_public" },
-        { date: "2026-09-25", publicUsers: 623, exactUsers: 623, delta: 14, rating: 5, ratingCount: 3, version: "0.6.18", source: "store_public" },
-        { date: "2026-09-27", publicUsers: 610, exactUsers: 610, delta: -13, rating: 5, ratingCount: 3, version: "0.6.18", source: "store_public" },
-        { date: "2026-09-28", publicUsers: 617, exactUsers: 617, delta: 7, rating: 5, ratingCount: 3, version: "0.6.18", source: "store_public" },
-        { date: "2026-10-15", publicUsers: 793, exactUsers: 793, delta: 176, rating: 5, ratingCount: 4, version: "0.6.20", source: "store_public" },
-        { date: "2026-10-24", publicUsers: 854, exactUsers: 854, delta: 61, rating: 5, ratingCount: 5, version: "0.6.20", source: "store_public" },
-        { date: "2026-10-30", publicUsers: 884, exactUsers: 884, delta: 30, rating: 5, ratingCount: 5, version: "0.6.20", source: "store_public" },
-        { date: "2026-10-31", publicUsers: 880, exactUsers: 880, delta: -4, rating: 5, ratingCount: 5, version: "0.6.20", source: "store_public" },
-        { date: "2026-11-08", publicUsers: 929, exactUsers: 929, delta: 49, rating: 5, ratingCount: 5, version: "0.6.21", source: "store_public" },
-        { date: "2026-11-14", publicUsers: 927, exactUsers: 927, delta: -2, rating: 5, ratingCount: 5, version: "0.6.21", source: "store_public" },
-        { date: "2026-11-21", publicUsers: 953, exactUsers: 953, delta: 26, rating: 5, ratingCount: 5, version: "0.6.21", source: "store_public" },
-        { date: "2026-11-22", publicUsers: 989, exactUsers: 989, delta: 36, rating: 5, ratingCount: 5, version: "0.6.21", source: "store_public" },
-        { date: "2026-11-23", publicUsers: 1000, exactUsers: 1000, delta: 11, rating: 5, ratingCount: 5, version: "0.6.21", source: "store_public" },
-        { date: "2026-11-28", publicUsers: 994, exactUsers: 994, delta: -6, rating: 5, ratingCount: 5, version: "0.6.21", source: "store_public" },
-        { date: "2026-11-29", publicUsers: 990, exactUsers: 990, delta: -4, rating: 5, ratingCount: 5, version: "0.6.21", source: "store_public" },
-        { date: "2026-12-01", publicUsers: 980, exactUsers: 980, delta: -10, rating: 5, ratingCount: 5, version: "0.6.22", source: "store_public" },
-        { date: "2026-12-02", publicUsers: 991, exactUsers: 991, delta: 11, rating: 5, ratingCount: 5, version: "0.6.23", source: "store_public" },
-        { date: "2026-12-03", publicUsers: 1000, exactUsers: 1000, delta: 9, rating: 5, ratingCount: 5, version: "0.6.24", source: "store_public" },
-        { date: "2026-12-06", publicUsers: 1000, exactUsers: null, delta: 0, rating: 5, ratingCount: 5, version: "0.6.25", source: "store_public" },
-        { date: "2026-12-10", publicUsers: 1000, exactUsers: null, delta: 0, rating: 5, ratingCount: 6, version: "0.6.26", source: "store_public" },
-        { date: "2026-12-11", publicUsers: 1000, exactUsers: null, delta: 0, rating: 5, ratingCount: 6, version: "0.6.27", source: "store_public" },
-        { date: "2026-12-12", publicUsers: 1000, exactUsers: null, delta: 0, rating: 5, ratingCount: 6, version: "0.6.28", source: "store_public" },
-        { date: "2026-12-13", publicUsers: 1000, exactUsers: null, delta: 0, rating: 5, ratingCount: 5, version: "0.6.30", source: "store_public" },
-        { date: "2026-12-15", publicUsers: 1000, exactUsers: null, delta: 0, rating: 5, ratingCount: 5, version: "0.6.33", source: "store_public" },
-        { date: "2026-12-18", publicUsers: 1000, exactUsers: null, delta: 0, rating: 5, ratingCount: 5, version: "0.6.33", source: "store_public" },
-        { date: "2026-12-19", publicUsers: 1000, exactUsers: null, delta: 0, rating: 5, ratingCount: 5, version: "0.6.33", source: "store_public" },
-        { date: "2026-12-20", publicUsers: 1000, exactUsers: null, delta: 0, rating: 5, ratingCount: 5, version: "0.6.33", source: "store_public" },
-        { date: "2026-12-21", publicUsers: 1000, exactUsers: 1119, delta: 119, rating: 5, ratingCount: 5, version: "0.6.33", source: "dashboard_manual" }
+        { date: "2026-12-21", publicUsers: 1000, exactUsers: 1119, users7d: null, delta: 119, rating: 5, ratingCount: 5, version: "0.6.33", source: "dashboard_manual" }
       ]
     };
 
-    let state = { data: FALLBACK_DATA, range: "30", live: false };
+    let state = { data: FALLBACK_DATA, range: "30", live: false, showPublic: false };
 
     function fmtNum(n) {
-      return n == null || Number.isNaN(n) ? "—" : Number(n).toLocaleString("en-US");
+      return n == null || Number.isNaN(Number(n)) ? "—" : Number(n).toLocaleString("en-US");
+    }
+
+    function fmtPct(num, den) {
+      if (num == null || den == null || Number(den) <= 0) return "—";
+      return `${((Number(num) / Number(den)) * 100).toFixed(1)}%`;
     }
 
     function sourceLabel(src) {
@@ -374,31 +381,45 @@
 
     function renderKPIs(data) {
       const rows = data.rows;
-      const latest = rows[rows.length - 1];
-      const latestExact = [...rows].reverse().find((r) => r.exactUsers != null) || latest;
-      const base = data.baselineUsers || 495;
-      const currentUsers = latestExact.exactUsers ?? latestExact.publicUsers ?? 0;
-      const diff = currentUsers - base;
-      const pct = ((diff / base) * 100).toFixed(2);
+      const latest = rows[rows.length - 1] || {};
+      const latestApi = [...rows].reverse().find((r) => r.source === "api_v2") || latest;
+      const latest7d = [...rows].reverse().find((r) => r.users7d != null);
+      const latestDau = [...rows].reverse().find((r) => r.exactUsers != null);
 
       document.getElementById("subtitle").textContent =
-        `Chrome Web Store · iiaeekafioihefkcpadipdlkbogcacll · 更新至 ${data.updatedAt}`;
-      document.getElementById("kpiExactUsers").textContent = fmtNum(currentUsers);
-      document.getElementById("kpiExactSub").textContent =
-        latestExact.source === "api_v2"
-          ? `API v2 日活 · 7日活跃 ${fmtNum(latestExact.users7d)}`
-          : `记录日期 ${latestExact.date}（较公开档位多 +${fmtNum(currentUsers - (latest.publicUsers || 1000))}）`;
-      document.getElementById("kpiGrowth").textContent = `+${pct}%`;
-      document.getElementById("kpiGrowthSub").textContent = `净增 +${fmtNum(diff)} 人（基准 ${fmtNum(base)}）`;
-      document.getElementById("kpiRating").textContent =
-        `${(data.rating?.score ?? latest.rating ?? 5).toFixed(1)}`;
+        `Chrome Web Store · iiaeekafioihefkcpadipdlkbogcacll · 最新数据 ${latest.date || "—"}（更新于 ${data.updatedAt || "—"}）`;
+
+      document.getElementById("kpiUsers7d").textContent = latest7d ? fmtNum(latest7d.users7d) : "—";
+      document.getElementById("kpiUsers7dSub").textContent = latest7d
+        ? `7日安装 ${fmtNum(latest7d.installs7d)} · ${latest7d.date}`
+        : "待 API v2 同步 users-7d";
+
+      document.getElementById("kpiDau").textContent = latestDau ? fmtNum(latestDau.exactUsers) : "—";
+      document.getElementById("kpiDauSub").textContent = latestDau
+        ? `日期 ${latestDau.date}`
+        : "—";
+
+      const net = latestApi.netInstalls != null ? latestApi.netInstalls : latestApi.delta;
+      const netStr = net == null ? "—" : (net > 0 ? `+${fmtNum(net)}` : fmtNum(net));
+      document.getElementById("kpiNet").textContent = netStr;
+      document.getElementById("kpiNet").className = `kpi-value ${net > 0 ? "pos" : net < 0 ? "neg" : ""}`;
+      document.getElementById("kpiNetSub").textContent = latestApi.installs != null
+        ? `安装 ${fmtNum(latestApi.installs)} / 卸载 ${fmtNum(latestApi.uninstalls ?? 0)}`
+        : "基于相邻日差值";
+
+      document.getElementById("kpiImpr").textContent = fmtNum(latestApi.impressions);
+      document.getElementById("kpiImprSub").textContent = latestApi.pageViews != null
+        ? `详情页浏览 ${fmtNum(latestApi.pageViews)} · 转化 ${fmtPct(latestApi.installs, latestApi.pageViews)}`
+        : "待 API v2 同步曝光数据";
+
+      const score = data.rating?.score ?? latest.rating;
+      const count = data.rating?.count ?? latest.ratingCount;
+      document.getElementById("kpiRating").textContent = score != null ? Number(score).toFixed(1) : "—";
       document.getElementById("kpiRatingSub").textContent =
-        `共 ${fmtNum(data.rating?.count ?? latest.ratingCount ?? 5)} 个评分`;
-      document.getElementById("kpiVersion").textContent = `v${data.version || latest.version || "—"}`;
-      document.getElementById("kpiPublicSub").textContent =
-        `商店公开档位：${fmtNum(latest.publicUsers ?? 1000)} 用户`;
+        `${fmtNum(count)} 个评分 · v${data.version || latest.version || "—"}`;
+
       document.getElementById("sourceBadge").textContent =
-        state.live ? "数据源：./data/metrics.json (API v2)" : "数据源：内置快照（含 12-21 后台值）";
+        state.live ? "数据源：./data/metrics.json (API v2)" : "数据源：内置快照";
     }
 
     function renderLineChart(rows) {
@@ -406,13 +427,17 @@
       const wrap = document.getElementById("lineWrap");
       const tip = document.getElementById("lineTip");
       const w = Math.max(wrap.clientWidth, 300);
-      const h = 260;
-      const pad = { top: 16, right: 16, bottom: 28, left: 46 };
+      const h = 250;
+      const pad = { top: 16, right: 16, bottom: 28, left: 48 };
       const iw = w - pad.left - pad.right;
       const ih = h - pad.top - pad.bottom;
 
-      const vals = rows.flatMap((r) => [r.exactUsers, r.publicUsers]).filter((v) => v != null);
-      const minV = Math.floor((Math.min(...vals) - 20) / 50) * 50;
+      const vals = rows.flatMap((r) => [r.users7d, r.exactUsers]).filter((v) => v != null);
+      if (!vals.length) {
+        svg.innerHTML = "";
+        return;
+      }
+      const minV = Math.max(0, Math.floor((Math.min(...vals) - 20) / 50) * 50);
       const maxV = Math.ceil((Math.max(...vals) + 20) / 50) * 50;
       const x = (i) => pad.left + (rows.length > 1 ? (i / (rows.length - 1)) * iw : iw / 2);
       const y = (v) => pad.top + ih - ((v - minV) / Math.max(maxV - minV, 1)) * ih;
@@ -433,11 +458,16 @@
         }
       });
 
-      const pubPts = rows.map((r, i) => r.publicUsers != null ? `${x(i)},${y(r.publicUsers)}` : null).filter(Boolean);
-      const exPts = rows.map((r, i) => r.exactUsers != null ? { i, x: x(i), y: y(r.exactUsers), v: r.exactUsers, d: r.date } : null).filter(Boolean);
-      const exLine = exPts.map((p) => `${p.x},${p.y}`).join(" ");
+      const u7Pts = rows.map((r, i) => r.users7d != null ? { i, x: x(i), y: y(r.users7d) } : null).filter(Boolean);
+      const dauPts = rows.map((r, i) => r.exactUsers != null ? { i, x: x(i), y: y(r.exactUsers) } : null).filter(Boolean);
 
-      let dots = exPts.map((p) =>
+      const u7Line = u7Pts.map((p) => `${p.x},${p.y}`).join(" ");
+      const dauLine = dauPts.map((p) => `${p.x},${p.y}`).join(" ");
+
+      const u7Dots = u7Pts.map((p) =>
+        `<circle cx="${p.x}" cy="${p.y}" r="3.5" fill="var(--purple)" stroke="var(--surface)" stroke-width="1.5" data-idx="${p.i}" style="cursor:pointer" />`
+      ).join("");
+      const dauDots = dauPts.map((p) =>
         `<circle cx="${p.x}" cy="${p.y}" r="3.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5" data-idx="${p.i}" style="cursor:pointer" />`
       ).join("");
 
@@ -445,15 +475,16 @@
       svg.innerHTML = `
         ${grid}
         ${xLabels}
-        <polyline fill="none" stroke="var(--slate)" stroke-width="1.75" stroke-dasharray="4,3" points="${pubPts.join(" ")}" />
-        <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${exLine}" />
-        ${dots}
+        <polyline fill="none" stroke="var(--purple)" stroke-width="2.25" points="${u7Line}" />
+        <polyline fill="none" stroke="var(--accent)" stroke-width="2.25" points="${dauLine}" />
+        ${u7Dots}
+        ${dauDots}
       `;
 
       svg.querySelectorAll("circle").forEach((c) => {
         c.addEventListener("mouseenter", () => {
           const r = rows[Number(c.dataset.idx)];
-          tip.textContent = `${r.date} · 精确 ${fmtNum(r.exactUsers)} / 公开 ${fmtNum(r.publicUsers)}`;
+          tip.textContent = `${r.date} · 7日活跃 ${fmtNum(r.users7d)} / DAU ${fmtNum(r.exactUsers)}`;
           tip.style.left = `${c.getAttribute("cx")}px`;
           tip.style.top = `${c.getAttribute("cy")}px`;
           tip.style.opacity = "1";
@@ -467,7 +498,7 @@
       const wrap = document.getElementById("barWrap");
       const tip = document.getElementById("barTip");
       const w = Math.max(wrap.clientWidth, 260);
-      const h = 260;
+      const h = 250;
       const pad = { top: 16, right: 12, bottom: 28, left: 40 };
       const iw = w - pad.left - pad.right;
       const ih = h - pad.top - pad.bottom;
@@ -522,23 +553,52 @@
     }
 
     function renderTable(rows) {
+      const thead = document.getElementById("tableHead");
       const tbody = document.getElementById("tableBody");
-      const sorted = [...rows].reverse().slice(0, 30);
+      const title = document.getElementById("tableTitle");
+
+      const sorted = [...rows].reverse();
+      title.textContent = `全部指标明细（共 ${sorted.length} 条）`;
+
+      const publicHeader = state.showPublic ? "<th>公开档位</th>" : "";
+      thead.innerHTML = `
+        <th>日期</th>
+        <th>7日活跃 (users-7d)</th>
+        <th>DAU (users)</th>
+        <th>日安装</th>
+        <th>日卸载</th>
+        <th>净增</th>
+        <th>7日安装</th>
+        <th>曝光</th>
+        <th>详情浏览</th>
+        <th>安装转化</th>
+        <th>评分(人数)</th>
+        <th>版本</th>
+        ${publicHeader}
+        <th>来源</th>
+      `;
+
       tbody.innerHTML = sorted.map((r) => {
-        const d = r.netInstalls != null ? r.netInstalls : (r.delta ?? 0);
-        const cls = d > 0 ? "pos" : d < 0 ? "neg" : "";
-        const dStr = d > 0 ? `+${d}` : String(d);
-        const iu = r.installs != null ? `${r.installs} / ${r.uninstalls ?? 0}` : "—";
+        const net = r.netInstalls != null ? r.netInstalls : r.delta;
+        const cls = net > 0 ? "pos" : net < 0 ? "neg" : "";
+        const netStr = net == null ? "—" : (net > 0 ? `+${net}` : String(net));
         const rt = r.rating != null ? `${Number(r.rating).toFixed(1)} (${r.ratingCount ?? "—"})` : "—";
+        const publicCell = state.showPublic ? `<td>${fmtNum(r.publicUsers)}</td>` : "";
         return `
           <tr>
             <td>${r.date}</td>
+            <td>${fmtNum(r.users7d)}</td>
             <td>${fmtNum(r.exactUsers)}</td>
-            <td>${fmtNum(r.publicUsers)}</td>
-            <td class="${cls}">${dStr}</td>
-            <td>${iu}</td>
+            <td>${fmtNum(r.installs)}</td>
+            <td>${fmtNum(r.uninstalls)}</td>
+            <td class="${cls}">${netStr}</td>
+            <td>${fmtNum(r.installs7d)}</td>
+            <td>${fmtNum(r.impressions)}</td>
+            <td>${fmtNum(r.pageViews)}</td>
+            <td>${fmtPct(r.installs, r.pageViews)}</td>
             <td>${rt}</td>
             <td>${r.version ? "v" + r.version : "—"}</td>
+            ${publicCell}
             <td>${sourceLabel(r.source)}</td>
           </tr>
         `;
@@ -562,6 +622,11 @@
       });
     });
 
+    document.getElementById("showPublicCol").addEventListener("change", (e) => {
+      state.showPublic = e.target.checked;
+      renderTable(sliceRows(state.data.rows, state.range));
+    });
+
     document.getElementById("themeToggle").addEventListener("click", (e) => {
       const dark = document.documentElement.getAttribute("data-theme") === "dark";
       document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
@@ -570,7 +635,6 @@
 
     window.addEventListener("resize", () => renderAll());
 
-    // 若部署在 GitHub Pages 上，自动尝试读取 ./data/metrics.json
     fetch("./data/metrics.json", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((json) => {
