@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "baselineUsers": 495,
   "version": "0.6.33",
   "rating": {
@@ -728,6 +728,23 @@
       "version": "0.6.33",
       "source": "api_v2",
       "delta": -57
+    },
+    {
+      "date": "2026-12-24",
+      "exactUsers": 624,
+      "users7d": 1112,
+      "publicUsers": 1000,
+      "installs": 57,
+      "installs7d": 331,
+      "uninstalls": 16,
+      "netInstalls": 41,
+      "impressions": 280,
+      "pageViews": 60,
+      "rating": 5,
+      "ratingCount": 5,
+      "version": "0.6.33",
+      "source": "api_v2",
+      "delta": -5
     }
   ]
 }
